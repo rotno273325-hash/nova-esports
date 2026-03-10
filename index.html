@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NOVA ESPORTS</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6c3ce1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NOVA ESPORTS">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<style>
+:root{--p:#6c3ce1;--pl:#8b5cf6;--ac:#00d4ff;--bg:#07070f;--bg2:#0f0f1e;--bg3:#141428;--card:#12122a;--bd:#2a2a4a;--tx:#e8e8ff;--tx2:#9999bb;--gold:#ffd700;--grn:#00e676;--red:#ff4444}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font-family:'Exo 2',sans-serif;min-height:100vh;overflow-x:hidden}
+.hidden{display:none!important}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:200;background:linear-gradient(135deg,#08081a,#101025);border-bottom:1px solid var(--bd);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.hdr-left{display:flex;align-items:center;gap:9px}
+.logo-b{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--ac));display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:13px;color:#fff;border:2px solid var(--p);box-shadow:0 0 10px rgba(108,60,225,.4)}
+.hdr-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:17px;color:#fff;letter-spacing:1.5px}
+.wpill{display:flex;align-items:center;gap:6px;background:rgba(108,60,225,.15);border:1px solid var(--p);border-radius:20px;padding:6px 14px;cursor:pointer}
+.wpill i{color:var(--ac);font-size:12px}
+.wpill span{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;color:var(--pl)}
+.main{padding-top:56px;padding-bottom:68px}
+.pg{display:none}
+.pg.on{display:block;animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:200;background:#0a0a1c;border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr)}
+.ni{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;cursor:pointer;gap:3px}
+.ni i{font-size:18px;color:var(--tx2)}
+.ni span{font-size:10px;color:var(--tx2);font-family:'Rajdhani',sans-serif;font-weight:600}
+.ni.on i,.ni.on span{color:var(--pl)}
+/* HOME */
+.banner{background:linear-gradient(135deg,#0d0a2e,#1a0a3e,#0a1040);padding:16px;position:relative;overflow:hidden}
+.banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(108,60,225,.15),transparent 60%),radial-gradient(ellipse at 70% 50%,rgba(0,212,255,.08),transparent 60%)}
+.banner-in{display:flex;align-items:center;justify-content:space-between;position:relative}
+.bt h2{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:#fff;line-height:1.2}
+.bt h2 b{color:var(--gold)}
+.bt p{font-size:12px;color:var(--ac);margin-top:5px}
+.bn-btn{margin-top:10px;background:linear-gradient(135deg,var(--p),var(--pl));border:none;border-radius:8px;padding:9px 20px;color:#fff;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;cursor:pointer}
+.bicon{font-size:54px;filter:drop-shadow(0 0 15px rgba(108,60,225,.6))}
+.ann{margin:12px 16px 0;background:rgba(255,215,0,.05);border:1px solid rgba(255,215,0,.2);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.ann i{color:var(--gold);font-size:18px;flex-shrink:0}
+.ann p{font-size:13px;color:var(--tx);line-height:1.4}
+.sec{padding:16px}
+.stitle{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.stitle::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--bd),transparent)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--bd);cursor:pointer;transition:transform .15s}
+.cat:active{transform:scale(.97);border-color:var(--p)}
+.cimg{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:40px}
+.c1{background:linear-gradient(135deg,#1a0a2e,#2d1b69)}
+.c2{background:linear-gradient(135deg,#081a3e,#0d3b6e)}
+.c3{background:linear-gradient(135deg,#1a180a,#433e00)}
+.c4{background:linear-gradient(135deg,#1a0a0a,#4d0000)}
+.c5{background:linear-gradient(135deg,#0a1a0a,#004d1a)}
+.c6{background:linear-gradient(135deg,#190a1a,#4d004d)}
+.c7{background:linear-gradient(135deg,#1a150a,#4d3200)}
+.clbl{padding:9px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:13px;color:#fff;text-align:center;letter-spacing:1px}
+/* MATCH CARD */
+.mlist{padding:0 16px 8px;display:flex;flex-direction:column;gap:12px}
+.mc{background:var(--card);border-radius:12px;border:1px solid var(--bd);overflow:hidden;cursor:pointer}
+.mc:active{border-color:var(--p)}
+.mc-t{display:flex;gap:12px;padding:12px}
+.mc-th{width:78px;height:62px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:28px}
+.mc-i{flex:1;min-width:0}
+.mc-name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;color:#fff;line-height:1.2;margin-bottom:3px}
+.mc-meta{font-size:12px;color:var(--tx2);line-height:1.7}
+.mc-meta .ac{color:var(--ac)}
+.mc-b{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-top:1px solid var(--bd)}
+.bdg{display:inline-block;padding:3px 9px;border-radius:5px;font-size:11px;font-weight:700;letter-spacing:.5px}
+.bc{background:rgba(108,60,225,.2);color:var(--pl);border:1px solid var(--p)}
+.bcs{background:rgba(0,100,255,.2);color:#77aaff;border:1px solid #0055ff}
+.blw{background:rgba(255,165,0,.2);color:#ffaa33;border:1px solid #ff9500}
+.blt{background:rgba(255,50,50,.2);color:#ff7777;border:1px solid #ff2222}
+.bes{background:rgba(0,200,100,.2);color:#33dd88;border:1px solid #00bb55}
+.bfr{background:rgba(150,0,200,.2);color:#cc77ff;border:1px solid #9900cc}
+.bgr{background:rgba(255,130,0,.2);color:#ffaa44;border:1px solid #ff8800}
+.blive{background:rgba(255,50,50,.2);color:#ff4444;border:1px solid #f00}
+.bup{background:rgba(0,200,100,.2);color:#00dd77;border:1px solid #0a4}
+.bend{background:rgba(100,100,100,.15);color:#888;border:1px solid #444}
+.jbtn{background:linear-gradient(135deg,var(--p),var(--pl));border:none;border-radius:8px;padding:7px 18px;color:#fff;font-weight:700;font-size:13px;cursor:pointer;font-family:'Rajdhani',sans-serif}
+.jbtn:disabled{background:var(--bg3);color:var(--tx2);cursor:not-allowed}
+/* DETAIL */
+#pg-detail{padding:16px}
+.back{display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:14px;color:var(--tx2)}
+.back i{font-size:16px}
+.back span{font-family:'Rajdhani',sans-serif;font-size:16px;color:#fff;font-weight:600}
+.dc{background:var(--card);border-radius:14px;border:1px solid var(--bd);overflow:hidden;margin-bottom:16px}
+.dimg{height:150px;display:flex;align-items:center;justify-content:center;font-size:64px}
+.dbody{padding:16px}
+.dtitle{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:12px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.di{background:var(--bg2);border-radius:8px;padding:10px}
+.dl{font-size:11px;color:var(--tx2);margin-bottom:2px}
+.dv{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;color:#fff}
+.dv.ac{color:var(--ac)}.dv.g{color:var(--gold)}.dv.gr{color:var(--grn)}
+.sbar-w{background:var(--bg2);border-radius:8px;padding:12px;margin-bottom:12px}
+.sbar-t{display:flex;justify-content:space-between;font-size:12px;color:var(--tx2);margin-bottom:6px}
+.sbar{background:var(--bg3);border-radius:4px;height:8px;overflow:hidden}
+.sfill{height:100%;background:linear-gradient(90deg,var(--p),var(--ac));border-radius:4px}
+.bbtn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;cursor:pointer;letter-spacing:1px}
+.bbtn:disabled{background:var(--bg3);color:var(--tx2);cursor:not-allowed}
+.rbox{background:var(--bg2);border-radius:10px;padding:14px;margin-top:14px}
+.rhd{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;color:var(--ac);margin-bottom:10px}
+.rrow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bd)}
+.rrow:last-child{border:none}
+.rk{font-size:13px;color:var(--tx2)}
+.rv{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;color:#fff}
+.cpbtn{background:none;border:1px solid var(--p);border-radius:4px;padding:3px 10px;color:var(--pl);font-size:11px;cursor:pointer}
+/* MY MATCHES */
+#pg-mymatches{padding:16px}
+.pgtitle{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:16px}
+.empty{background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.2);border-radius:12px;padding:20px 16px;display:flex;align-items:center;gap:12px}
+.empty i{font-size:22px;color:var(--ac)}
+.empty p{font-size:14px;color:var(--ac)}
+/* RESULTS */
+#pg-results{padding:16px}
+.sbox{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:14px}
+.srow{display:flex;gap:8px;margin-bottom:10px}
+.sinp{flex:1;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:9px 12px;color:var(--tx);font-size:14px;font-family:'Exo 2',sans-serif;outline:none}
+.sinp:focus{border-color:var(--p)}
+.sbtn{background:var(--p);border:none;border-radius:8px;padding:9px 16px;color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.sreset{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:9px 14px;color:var(--tx2);font-size:13px;cursor:pointer}
+.ftags{display:flex;flex-wrap:wrap;gap:8px}
+.ftag{padding:5px 12px;border-radius:20px;border:1px solid var(--bd);background:var(--bg2);color:var(--tx2);font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.5px}
+.ftag.on{background:var(--p);border-color:var(--p);color:#fff}
+.pt{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:12px}
+.rc{background:var(--card);border-radius:12px;border:1px solid var(--bd);padding:14px;margin-bottom:10px;cursor:pointer}
+.rc:active{border-color:var(--p)}
+.rid{display:inline-block;background:#00bcd4;color:#fff;padding:3px 10px;border-radius:5px;font-size:12px;font-weight:700;margin-bottom:8px;letter-spacing:.5px}
+.rtitle{font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:4px}
+.rbody{display:flex;justify-content:space-between;align-items:flex-end}
+.rmeta{font-size:12px;color:var(--tx2);line-height:1.8}
+.rthumb{width:64px;height:50px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.rfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid var(--bd)}
+.vr{color:var(--p);font-size:13px;font-weight:700;display:flex;align-items:center;gap:4px}
+/* PROFILE */
+#pg-profile{padding-bottom:16px}
+.pbanner{background:linear-gradient(135deg,#1a0a3e,#0a1040);padding:24px 16px 16px;text-align:center;position:relative;overflow:hidden}
+.pbanner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(108,60,225,.3),transparent 60%)}
+.pav{width:80px;height:80px;border-radius:50%;border:3px solid var(--p);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 10px;position:relative;z-index:1}
+.pname{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:#fff;position:relative;z-index:1}
+.puname{font-size:13px;color:var(--tx2);margin-top:2px;position:relative;z-index:1}
+.puname i{color:var(--ac);font-size:12px;margin-left:4px}
+.tgbtn{margin-top:12px;background:rgba(41,182,246,.1);border:1px solid rgba(41,182,246,.3);border-radius:8px;padding:9px 16px;color:#29b6f6;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;position:relative;z-index:1}
+.pstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--bd);margin:16px;border-radius:12px;overflow:hidden}
+.pst{background:var(--card);padding:14px 8px;text-align:center}
+.psv{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:22px;color:var(--pl)}
+.psl{font-size:11px;color:var(--tx2);margin-top:2px}
+.pmenu{margin:0 16px 16px}
+.pmi{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;background:var(--card);border-bottom:1px solid var(--bd);cursor:pointer}
+.pmi:first-child{border-radius:12px 12px 0 0}
+.pmi:last-child{border-radius:0 0 12px 12px;border:none}
+.pmil{display:flex;align-items:center;gap:12px}
+.pmic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.ic1{background:rgba(108,60,225,.2);color:var(--pl)}
+.ic2{background:rgba(255,165,0,.2);color:#fa0}
+.ic3{background:rgba(0,200,100,.2);color:#0c8}
+.ic4{background:rgba(255,215,0,.2);color:var(--gold)}
+.ic5{background:rgba(0,212,255,.2);color:var(--ac)}
+.ic6{background:rgba(150,150,150,.15);color:#aaa}
+.ic7{background:rgba(255,50,50,.15);color:var(--red)}
+.pmit{font-size:15px;color:#fff}
+.pmit.lo{color:var(--red)}
+/* WALLET */
+#pg-wallet{padding:16px}
+.wcard{background:linear-gradient(135deg,var(--p),#4a2aad);border-radius:16px;padding:22px 20px;margin-bottom:18px;position:relative;overflow:hidden}
+.wcard::before{content:'';position:absolute;top:-20px;right:-20px;width:120px;height:120px;background:rgba(255,255,255,.05);border-radius:50%}
+.wlbl{font-size:13px;color:rgba(255,255,255,.7);position:relative}
+.wamt{font-family:'Orbitron',sans-serif;font-size:32px;font-weight:700;color:#fff;position:relative;margin:4px 0 14px}
+.wacts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;position:relative}
+.wabtn{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.15)}
+.wabtn:active{background:rgba(255,255,255,.2)}
+.waic{width:36px;height:36px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.wic1{background:#3b82f6}.wic2{background:#10b981}.wic3{background:#f59e0b}
+.walbl{font-size:12px;color:#fff;font-weight:600}
+.txc{background:var(--card);border-radius:12px;border:1px solid var(--bd);padding:16px}
+.txt{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;color:#fff;margin-bottom:12px}
+.txi{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}
+.txi:last-child{border:none}
+.txil{display:flex;align-items:center;gap:10px}
+.txic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.tcr{background:rgba(0,200,100,.15);color:var(--grn)}.tdb{background:rgba(255,50,50,.15);color:var(--red)}
+.txlb{font-size:14px;color:#fff}
+.txdt{font-size:11px;color:var(--tx2);margin-top:1px}
+.txam{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px}
+.acr{color:var(--grn)}.adb{color:var(--red)}
+.nodata{text-align:center;padding:30px;color:var(--tx2);font-size:14px}
+.nodata i{font-size:36px;margin-bottom:8px;display:block;opacity:.5}
+/* DEPOSIT */
+#pg-deposit{padding:16px}
+.dcard{background:var(--card);border-radius:12px;border:1px solid var(--bd);padding:16px;margin-bottom:14px}
+.dcard h3{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:17px;color:#fff;margin-bottom:14px}
+.fg{margin-bottom:12px}
+.fg label{font-size:13px;color:var(--tx2);display:block;margin-bottom:5px}
+.fi{width:100%;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;color:var(--tx);font-size:15px;font-family:'Exo 2',sans-serif;outline:none}
+.fi:focus{border-color:var(--p)}
+.dnbtn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;cursor:pointer}
+.dinst{background:var(--card);border-radius:12px;border:1px solid var(--bd);padding:16px}
+.dinst h3{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;color:#fff;margin-bottom:10px}
+.ilist{list-style:none}
+.ilist li{display:flex;gap:10px;padding:7px 0;font-size:13px;color:var(--tx2);border-bottom:1px solid var(--bd)}
+.ilist li:last-child{border:none}
+.inum{width:20px;height:20px;background:var(--p);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:#fff}
+.inote{font-size:12px;color:var(--tx2);margin-top:10px;font-style:italic}
+/* PAYMENT POPUP */
+.pov{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center}
+.psheet{width:100%;max-width:500px;background:#dce8fa;border-radius:20px 20px 0 0;padding:20px;max-height:90vh;overflow-y:auto}
+.pclose{display:flex;justify-content:flex-end;margin-bottom:8px}
+.pclbtn{background:none;border:none;font-size:22px;color:#555;cursor:pointer;padding:4px}
+.pstep{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #c8d6e8}
+.pstep:last-of-type{border:none}
+.pdot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.pstxt{font-size:14px;color:#333;line-height:1.5}
+.pcrow{display:flex;align-items:center;gap:8px;margin-top:3px}
+.pcval{font-size:17px;font-weight:700;color:#222}
+.pcbtn{border:none;border-radius:6px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;color:#fff}
+.txlbl2{font-size:14px;font-weight:600;color:#333;margin:12px 0 6px}
+.txinp{width:100%;background:#fff;border:2px solid #ccc;border-radius:8px;padding:12px;font-size:15px;color:#333;outline:none;font-family:'Exo 2',sans-serif}
+.txinp:focus{border-color:#1565c0}
+.vbtn{width:100%;padding:14px;border:none;border-radius:12px;color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin-top:14px}
+/* WITHDRAW */
+#pg-withdraw{padding:16px}
+.cbal{background:var(--card);border-radius:12px;border:1px solid var(--bd);padding:20px;margin-bottom:16px;text-align:center}
+.cball{font-size:13px;color:var(--tx2);margin-bottom:4px}
+.cbala{font-family:'Orbitron',sans-serif;font-size:28px;font-weight:700;color:#fff}
+.pmopts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.pmopt{background:var(--bg2);border:2px solid var(--bd);border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;transition:all .2s}
+.pmopt.on{border-color:var(--p);background:rgba(108,60,225,.1)}
+.pmol{font-size:22px;margin-bottom:4px}
+.pmon{font-size:12px;color:var(--tx2);font-weight:600}
+/* TOP PLAYERS */
+#pg-topplayers{padding:16px}
+.chcard{background:linear-gradient(135deg,#0d0d2e,#1a1040);border-radius:16px;padding:16px;margin-bottom:20px;border:1px solid rgba(108,60,225,.3)}
+.chhd{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;color:#fff;margin-bottom:4px}
+.chsub{font-size:12px;color:var(--tx2);margin-bottom:16px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px}
+.pod{text-align:center}
+.pod.p1{order:2}.pod.p2{order:1}.pod.p3{order:3}
+.podav{border-radius:50%;border:2px solid #555;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:18px;overflow:hidden;margin:0 auto 6px}
+.p1 .podav{width:72px;height:72px;border-color:var(--gold)}
+.p2 .podav{width:58px;height:58px;border-color:#aaa}
+.p3 .podav{width:54px;height:54px;border-color:#cd7f32}
+.podcr{font-size:18px;text-align:center;margin-bottom:2px}
+.podnm{font-size:11px;color:#fff;font-weight:700;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 auto}
+.podwn{font-size:10px;color:var(--tx2);margin-top:1px}
+.poden{font-size:10px;color:var(--red);font-weight:700}
+.podbox{border-radius:8px 8px 0 0;margin-top:6px;display:flex;align-items:center;justify-content:center}
+.pb1{background:var(--gold);height:75px;width:72px}
+.pb2{background:#aaa;height:56px;width:58px}
+.pb3{background:#cd7f32;height:44px;width:54px}
+.podnum{font-family:'Orbitron',sans-serif;font-weight:900;font-size:22px;color:rgba(0,0,0,.5)}
+.lbcard{background:var(--card);border-radius:12px;border:1px solid var(--bd);overflow:hidden}
+.lbhdr{display:grid;grid-template-columns:48px 1fr 55px 90px;padding:10px 12px;background:var(--bg3)}
+.lbhdr span{font-size:11px;color:var(--tx2);font-weight:700;letter-spacing:.5px}
+.lbrow{display:grid;grid-template-columns:48px 1fr 55px 90px;padding:10px 12px;border-top:1px solid var(--bd);align-items:center}
+.rb{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.r1{background:var(--gold);color:#000}.r2{background:#aaa;color:#000}.r3{background:#cd7f32;color:#fff}.ro{background:var(--bg2);color:var(--tx2);font-size:11px}
+.lbpl{display:flex;align-items:center;gap:8px}
+.lbav{width:32px;height:32px;border-radius:50%;background:var(--p);display:flex;align-items:center;justify-content:center;font-size:12px}
+.lbnm{font-size:13px;color:#fff;font-weight:600}
+.lbsub{font-size:11px;color:var(--tx2)}
+.lbw{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;color:#fff}
+.lbe{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:13px;color:var(--red)}
+/* RULES */
+#pg-rules{padding:16px}
+.ritem{background:var(--card);border-radius:12px;border:1px solid var(--bd);margin-bottom:12px;overflow:hidden}
+.rhdr{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}
+.rth{width:48px;height:38px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.rnm{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;color:#fff;flex:1}
+.vbtnr{background:none;border:1px solid var(--p);border-radius:6px;padding:5px 12px;color:var(--pl);font-size:13px;cursor:pointer}
+/* AUTH */
+.authpg{padding:20px 16px;min-height:calc(100vh - 56px);display:flex;flex-direction:column;justify-content:center}
+.authlogo{text-align:center;margin-bottom:28px}
+.authlogo h1{font-family:'Orbitron',sans-serif;font-size:22px;color:#fff;letter-spacing:2px}
+.authlogo p{font-size:13px;color:var(--tx2);margin-top:5px}
+.authcard{background:var(--card);border-radius:16px;border:1px solid var(--bd);padding:22px}
+.authcard h2{font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:4px}
+.authcard .sub{font-size:13px;color:var(--tx2);margin-bottom:20px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.iw{position:relative}
+.iw .fi{padding-right:44px}
+.eyebtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--tx2);cursor:pointer;font-size:16px}
+.abtn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;cursor:pointer;margin-top:8px;letter-spacing:.5px}
+.asw{text-align:center;margin-top:16px;font-size:14px;color:var(--tx2)}
+.asw a{color:var(--pl);cursor:pointer;font-weight:700}
+/* CHANGE PW */
+#pg-changepw{padding:16px}
+/* SUPPORT */
+#pg-support{padding:16px}
+.supcard{background:var(--card);border-radius:12px;border:1px solid var(--bd);padding:20px;margin-bottom:14px}
+.supcard h3{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;color:#fff;margin-bottom:14px}
+.scon{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer}
+.scon:last-child{border:none}
+.scic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.stg{background:rgba(41,182,246,.15);color:#29b6f6}
+.swa{background:rgba(37,211,102,.15);color:#25d366}
+.scnm{font-size:15px;color:#fff;font-weight:600}
+.scds{font-size:12px;color:var(--tx2)}
+/* DEV */
+#pg-devinfo{padding:16px}
+/* TOAST */
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);background:#222;color:#fff;padding:10px 20px;border-radius:30px;font-size:13px;z-index:1000;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;border:1px solid var(--bd)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{background:#1a3a1a;border-color:#0c8;color:var(--grn)}
+.toast.err{background:#3a1a1a;border-color:var(--red);color:#f88}
+/* MODAL */
+.mover{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:20px}
+.mbox{background:var(--bg2);border-radius:16px;border:1px solid var(--bd);padding:24px;width:100%;max-width:340px;text-align:center}
+.mico{font-size:48px;margin-bottom:12px}
+.mtit{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:8px}
+.mtxt{font-size:14px;color:var(--tx2);margin-bottom:20px;line-height:1.5}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mbtn{padding:12px;border:none;border-radius:10px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;cursor:pointer}
+.mcon{background:linear-gradient(135deg,var(--p),var(--pl));color:#fff}
+.mcan{background:var(--bg3);color:var(--tx2);border:1px solid var(--bd)}
+.msingle{grid-column:1/-1}
+/* LOADING */
+.loading{display:flex;align-items:center;justify-content:center;padding:40px;color:var(--tx2);gap:10px}
+.spin{animation:sp 1s linear infinite;font-size:20px;color:var(--p)}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-left">
+    <div class="logo-b">N</div>
+    <span class="hdr-title">NOVA ESPORTS</span>
+  </div>
+  <div class="wpill" onclick="goWallet()">
+    <i class="fas fa-coins"></i>
+    <span id="hdr-bal">৳0.00</span>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- HOME -->
+<div class="pg on" id="pg-home">
+  <div class="banner">
+    <div class="banner-in">
+      <div class="bt">
+        <h2>কীভাবে <b>Deposit ও Withdraw</b> করবেন</h2>
+        <p>nova-esports — Free Fire MAX Tournament</p>
+        <button class="bn-btn" onclick="scrollToMatches()">🎮 ম্যাচ দেখুন</button>
+      </div>
+      <div class="bicon">⚔️</div>
+    </div>
+  </div>
+  <div id="ann-wrap"></div>
+  <div class="sec">
+    <div class="stitle">Categories</div>
+    <div class="cats">
+      <div class="cat" onclick="filterCat('CLASSIC MATCH')"><div class="cimg c1">🔥</div><div class="clbl">CLASSIC MATCH</div></div>
+      <div class="cat" onclick="filterCat('CLASH SQUAD')"><div class="cimg c2">⚡</div><div class="clbl">CLASH SQUAD</div></div>
+      <div class="cat" onclick="filterCat('LONE WOLF')"><div class="cimg c3">🐺</div><div class="clbl">LONE WOLF</div></div>
+      <div class="cat" onclick="filterCat('LOSS TO WIN')"><div class="cimg c4">💀</div><div class="clbl">LOSS TO WIN</div></div>
+      <div class="cat" onclick="filterCat('E-SPORT MATCH')"><div class="cimg c5">🏆</div><div class="clbl">E-SPORT MATCH</div></div>
+      <div class="cat" onclick="filterCat('FREE MATCH')"><div class="cimg c6">🎯</div><div class="clbl">FREE MATCH</div></div>
+      <div class="cat" onclick="filterCat('ONLY GRENADE')"><div class="cimg c7">💣</div><div class="clbl">ONLY GRENADE</div></div>
+    </div>
+  </div>
+  <div id="home-matches" class="mlist"></div>
+</div>
+
+<!-- MY MATCHES -->
+<div class="pg" id="pg-mymatches">
+  <div class="pgtitle">My Matches</div>
+  <div id="my-list"><div class="empty"><i class="fas fa-info-circle"></i><p>No matches found. Join some matches to see them here.</p></div></div>
+</div>
+
+<!-- RESULTS -->
+<div class="pg" id="pg-results">
+  <div class="sbox">
+    <div class="srow">
+      <input class="sinp" id="rsearch" placeholder="Search...">
+      <button class="sbtn" onclick="doSearch()">Search</button>
+      <button class="sreset" onclick="resetSearch()">Reset</button>
+    </div>
+    <div class="ftags" id="ftags">
+      <div class="ftag on" onclick="setFil('ALL',this)">All</div>
+      <div class="ftag" onclick="setFil('CLASH SQUAD',this)">CLASH SQUAD</div>
+      <div class="ftag" onclick="setFil('CLASSIC MATCH',this)">CLASSIC MATCH</div>
+      <div class="ftag" onclick="setFil('E-SPORT MATCH',this)">E-SPORT MATCH</div>
+      <div class="ftag" onclick="setFil('FREE MATCH',this)">FREE MATCH</div>
+      <div class="ftag" onclick="setFil('LONE WOLF',this)">LONE WOLF</div>
+      <div class="ftag" onclick="setFil('LOSS TO WIN',this)">LOSS TO WIN</div>
+      <div class="ftag" onclick="setFil('ONLY GRENADE',this)">ONLY GRENADE CUSTOM</div>
+    </div>
+  </div>
+  <div class="pt">Past Matches</div>
+  <div id="rlist"></div>
+  <div id="rmore" style="text-align:center;padding:16px;display:none">
+    <button class="sbtn" onclick="moreResults()" style="border-radius:20px;padding:10px 28px">⬇ Load More</button>
+  </div>
+  <div style="text-align:center;padding:8px;font-size:12px;color:var(--tx2)">© Copyright Nova Esports 2026</div>
+</div>
+
+<!-- PROFILE -->
+<div class="pg" id="pg-profile">
+  <div class="pbanner">
+    <div class="pav" id="pav">👤</div>
+    <div class="pname" id="pname">—</div>
+    <div class="puname"><span id="puname">@—</span><i class="fas fa-check-circle"></i></div>
+    <button class="tgbtn"><i class="fab fa-telegram"></i> Connect Telegram for Notifications</button>
+  </div>
+  <div class="pstats">
+    <div class="pst"><div class="psv" id="ps-m">0</div><div class="psl">Matches</div></div>
+    <div class="pst"><div class="psv" id="ps-w">0</div><div class="psl">Wins</div></div>
+    <div class="pst"><div class="psv" id="ps-b">0.00 BDT</div><div class="psl">Balance</div></div>
+  </div>
+  <div class="pmenu">
+    <div class="pmi" onclick="goWallet()"><div class="pmil"><div class="pmic ic1"><i class="fas fa-wallet"></i></div><span class="pmit">Wallet</span></div><i class="fas fa-chevron-right" style="color:var(--tx2)"></i></div>
+    <div class="pmi" onclick="go('pg-changepw')"><div class="pmil"><div class="pmic ic2"><i class="fas fa-lock"></i></div><span class="pmit">Change Password</span></div><i class="fas fa-chevron-right" style="color:var(--tx2)"></i></div>
+    <div class="pmi" onclick="go('pg-rules')"><div class="pmil"><div class="pmic ic3"><i class="fas fa-book"></i></div><span class="pmit">Rules</span></div><i class="fas fa-chevron-right" style="color:var(--tx2)"></i></div>
+    <div class="pmi" onclick="go('pg-topplayers');loadTop()"><div class="pmil"><div class="pmic ic4"><i class="fas fa-trophy"></i></div><span class="pmit">Top Players</span></div><i class="fas fa-chevron-right" style="color:var(--tx2)"></i></div>
+    <div class="pmi" onclick="go('pg-support')"><div class="pmil"><div class="pmic ic5"><i class="fas fa-headset"></i></div><span class="pmit">Support Info</span></div><i class="fas fa-chevron-right" style="color:var(--tx2)"></i></div>
+    <div class="pmi" onclick="go('pg-devinfo')"><div class="pmil"><div class="pmic ic6"><i class="fas fa-code"></i></div><span class="pmit">Developer Info</span></div><i class="fas fa-chevron-right" style="color:var(--tx2)"></i></div>
+    <div class="pmi" onclick="doLogout()"><div class="pmil"><div class="pmic ic7"><i class="fas fa-sign-out-alt"></i></div><span class="pmit lo">Logout</span></div><i class="fas fa-chevron-right" style="color:var(--tx2)"></i></div>
+  </div>
+  <div style="text-align:center;padding:4px 0 8px;font-size:12px;color:var(--tx2)">© Copyright Nova Esports 2026</div>
+</div>
+
+<!-- WALLET -->
+<div class="pg" id="pg-wallet">
+  <div class="back" onclick="go('pg-profile')"><i class="fas fa-arrow-left"></i><span>Wallet</span></div><br>
+  <div class="wcard">
+    <div class="wlbl">Total Balance</div>
+    <div class="wamt" id="wbal">0.00 BDT</div>
+    <div class="wacts">
+      <div class="wabtn" onclick="go('pg-deposit')"><div class="waic wic1"><i class="fas fa-plus" style="color:#fff"></i></div><div class="walbl">Deposit</div></div>
+      <div class="wabtn" onclick="go('pg-withdraw')"><div class="waic wic2"><i class="fas fa-minus" style="color:#fff"></i></div><div class="walbl">Withdraw</div></div>
+      <div class="wabtn" onclick="showTut()"><div class="waic wic3"><i class="fas fa-question" style="color:#fff"></i></div><div class="walbl">Tutorial</div></div>
+    </div>
+  </div>
+  <div class="txc">
+    <div class="txt">Recent Transactions</div>
+    <div id="txlist"><div class="nodata"><i class="fas fa-inbox"></i>No transactions found.</div></div>
+  </div>
+</div>
+
+<!-- DEPOSIT -->
+<div class="pg" id="pg-deposit">
+  <div class="back" onclick="go('pg-wallet')"><i class="fas fa-arrow-left"></i><span>Deposit</span></div><br>
+  <div class="dcard">
+    <h3>Deposit Amount</h3>
+    <div class="fg"><label>Amount (BDT)</label><input class="fi" id="dep-amt" type="number" placeholder="Enter amount" min="10"></div>
+    <button class="dnbtn" onclick="startDeposit()">Deposit Now</button>
+  </div>
+  <div class="dinst">
+    <h3>Deposit Instructions</h3>
+    <ul class="ilist">
+      <li><div class="inum">1</div><span>Enter the amount you want to deposit</span></li>
+      <li><div class="inum">2</div><span>Click on "Deposit Now" button</span></li>
+      <li><div class="inum">3</div><span>Select payment method (bKash / Nagad / Rocket)</span></li>
+      <li><div class="inum">4</div><span>Send money to the number shown</span></li>
+      <li><div class="inum">5</div><span>Enter Transaction ID and press Verify</span></li>
+    </ul>
+    <div class="inote">Note: Minimum deposit amount is 10 BDT. Deposits processed after admin verification.</div>
+  </div>
+</div>
+
+<!-- WITHDRAW -->
+<div class="pg" id="pg-withdraw">
+  <div class="back" onclick="go('pg-wallet')"><i class="fas fa-arrow-left"></i><span>Withdraw</span></div><br>
+  <div class="cbal"><div class="cball">Current Balance</div><div class="cbala" id="wbal2">0.00 BDT</div></div>
+  <div class="dcard">
+    <h3>Withdraw Amount</h3>
+    <div class="fg"><label>Amount (BDT)</label><input class="fi" id="with-amt" type="number" placeholder="Enter amount" min="100"></div>
+    <div class="fg"><label>Account Number</label><input class="fi" id="with-num" placeholder="Enter your account number"></div>
+    <div class="fg">
+      <label>Payment Method</label>
+      <div class="pmopts" id="wmethod">
+        <div class="pmopt on" onclick="selWith('bKash',this)"><div class="pmol">💳</div><div class="pmon">bKash</div></div>
+        <div class="pmopt" onclick="selWith('Nagad',this)"><div class="pmol">💰</div><div class="pmon">Nagad</div></div>
+        <div class="pmopt" onclick="selWith('Rocket',this)"><div class="pmol">🚀</div><div class="pmon">Rocket</div></div>
+      </div>
+    </div>
+    <button class="dnbtn" onclick="doWithdraw()" style="background:linear-gradient(135deg,#10b981,#059669)">Withdraw Now</button>
+  </div>
+  <div class="dinst">
+    <h3>Withdraw Instructions</h3>
+    <ul class="ilist">
+      <li><div class="inum">1</div><span>Select your preferred payment method</span></li>
+      <li><div class="inum">2</div><span>Enter the amount you want to withdraw</span></li>
+      <li><div class="inum">3</div><span>Enter your account number</span></li>
+      <li><div class="inum">4</div><span>Click on "Withdraw Now" button</span></li>
+      <li><div class="inum">5</div><span>Your request will be processed within 24 hours</span></li>
+    </ul>
+    <div class="inote">Note: Minimum withdrawal amount is 100 BDT. All withdrawals are processed manually.</div>
+  </div>
+  <div style="text-align:center;padding:12px;font-size:12px;color:var(--tx2)">© Copyright Nova Esports 2026</div>
+</div>
+
+<!-- DETAIL -->
+<div class="pg" id="pg-detail"><div id="detail-c" style="padding:16px"></div></div>
+
+<!-- RESULT DETAIL -->
+<div class="pg" id="pg-rdtl"><div id="rdtl-c" style="padding:16px"></div></div>
+
+<!-- TOP PLAYERS -->
+<div class="pg" id="pg-topplayers">
+  <div class="back" onclick="go('pg-profile')"><i class="fas fa-arrow-left"></i><span>Top Players</span></div><br>
+  <div class="chcard">
+    <div class="chhd">🏆 Monthly Champions</div>
+    <div class="chsub" id="chsub">— Top 3</div>
+    <div class="podium" id="pod-wrap"></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><i class="fas fa-list-ol" style="color:var(--p)"></i><span style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;color:#fff">Current Top 100 Players</span></div>
+  <div class="lbcard">
+    <div class="lbhdr"><span>RANK</span><span>PLAYER</span><span>WINS</span><span>EARNED</span></div>
+    <div id="lb-list"></div>
+  </div>
+</div>
+
+<!-- RULES -->
+<div class="pg" id="pg-rules">
+  <div class="back" onclick="go('pg-profile')"><i class="fas fa-arrow-left"></i><span>Game Rules</span></div><br>
+  <div id="rules-c"></div>
+</div>
+
+<!-- CHANGE PW -->
+<div class="pg" id="pg-changepw">
+  <div class="back" onclick="go('pg-profile')"><i class="fas fa-arrow-left"></i><span>Change Password</span></div><br>
+  <div class="dcard">
+    <h3>Change Password</h3>
+    <div class="fg"><label>Current Password</label><div class="iw"><input class="fi" id="opw" type="password" placeholder="Current password"><button class="eyebtn" onclick="tpw('opw',this)"><i class="fas fa-eye-slash"></i></button></div></div>
+    <div class="fg"><label>New Password</label><div class="iw"><input class="fi" id="npw" type="password" placeholder="New password"><button class="eyebtn" onclick="tpw('npw',this)"><i class="fas fa-eye-slash"></i></button></div></div>
+    <div class="fg"><label>Confirm New Password</label><div class="iw"><input class="fi" id="cpw" type="password" placeholder="Confirm password"><button class="eyebtn" onclick="tpw('cpw',this)"><i class="fas fa-eye-slash"></i></button></div></div>
+    <button class="abtn" onclick="chgPw()">Update Password</button>
+  </div>
+</div>
+
+<!-- SUPPORT -->
+<div class="pg" id="pg-support">
+  <div class="back" onclick="go('pg-profile')"><i class="fas fa-arrow-left"></i><span>Support Info</span></div><br>
+  <div class="supcard">
+    <h3>Contact Support</h3>
+    <div class="scon" onclick="window.open('https://t.me/nova_esports_bd','_blank')">
+      <div class="scic stg"><i class="fab fa-telegram"></i></div>
+      <div><div class="scnm">Telegram Support</div><div class="scds">@nova_esports_bd</div></div>
+      <i class="fas fa-chevron-right" style="color:var(--tx2);margin-left:auto"></i>
+    </div>
+    <div class="scon" onclick="window.open('https://wa.me/880','_blank')">
+      <div class="scic swa"><i class="fab fa-whatsapp"></i></div>
+      <div><div class="scnm">WhatsApp</div><div class="scds">Available 9AM - 11PM</div></div>
+      <i class="fas fa-chevron-right" style="color:var(--tx2);margin-left:auto"></i>
+    </div>
+  </div>
+</div>
+
+<!-- DEV INFO -->
+<div class="pg" id="pg-devinfo">
+  <div class="back" onclick="go('pg-profile')"><i class="fas fa-arrow-left"></i><span>Developer Details</span></div><br>
+  <div class="dcard">
+    <h3>About the Developer</h3>
+    <p style="font-size:14px;color:var(--tx2);line-height:1.6">This application is developed for <strong style="color:#fff">NOVA ESPORTS</strong>, a tournament platform for Free Fire MAX players in Bangladesh.</p>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="pg" id="pg-login">
+  <div class="authpg">
+    <div class="authlogo">
+      <div class="logo-b" style="width:60px;height:60px;font-size:22px;margin:0 auto 12px">N</div>
+      <h1>NOVA ESPORTS</h1>
+      <p>Free Fire MAX Tournament Platform</p>
+    </div>
+    <div class="authcard">
+      <h2>Sign In</h2>
+      <div class="sub">Welcome back!</div>
+      <div class="fg"><label>Email</label><input class="fi" id="lem" type="email" placeholder="Enter your email"></div>
+      <div class="fg"><label>Password</label><div class="iw"><input class="fi" id="lpw" type="password" placeholder="Enter password"><button class="eyebtn" onclick="tpw('lpw',this)"><i class="fas fa-eye-slash"></i></button></div></div>
+      <button class="abtn" onclick="doLogin()">Sign In</button>
+      <div class="asw">Don't have an account? <a onclick="go('pg-register')">Sign up instead</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="pg" id="pg-register">
+  <div class="authpg">
+    <div class="authlogo">
+      <div class="logo-b" style="width:60px;height:60px;font-size:22px;margin:0 auto 12px">N</div>
+      <h1>NOVA ESPORTS</h1>
+      <p>Create your account</p>
+    </div>
+    <div class="authcard">
+      <h2>Create Account</h2>
+      <div class="sub">Make your app management easy and fun!</div>
+      <div class="frow">
+        <div class="fg"><label>First Name</label><input class="fi" id="rfn" placeholder="John"></div>
+        <div class="fg"><label>Last Name</label><input class="fi" id="rln" placeholder="Doe"></div>
+      </div>
+      <div class="fg"><label>Username</label><input class="fi" id="run" placeholder="johndoe"></div>
+      <div class="fg"><label>Game UID</label><input class="fi" id="ruid" placeholder="Free Fire MAX UID"></div>
+      <div class="fg"><label>Email</label><input class="fi" id="rem" type="email" placeholder="john@example.com"></div>
+      <div class="fg"><label>Password</label><div class="iw"><input class="fi" id="rpw" type="password" placeholder="Min 6 characters"><button class="eyebtn" onclick="tpw('rpw',this)"><i class="fas fa-eye-slash"></i></button></div></div>
+      <div class="fg"><label>Confirm Password</label><div class="iw"><input class="fi" id="rcpw" type="password" placeholder="Confirm password"><button class="eyebtn" onclick="tpw('rcpw',this)"><i class="fas fa-eye-slash"></i></button></div></div>
+      <button class="abtn" onclick="doReg()">Sign Up</button>
+      <div class="asw">Already have an account? <a onclick="go('pg-login')">Sign in instead</a></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- BOTTOM NAV -->
+<div class="bnav" id="bnav">
+  <div class="ni on" id="n-home" onclick="nav('home')"><i class="fas fa-home"></i><span>Home</span></div>
+  <div class="ni" id="n-mymatches" onclick="nav('mymatches')"><i class="fas fa-gamepad"></i><span>My Matches</span></div>
+  <div class="ni" id="n-results" onclick="nav('results')"><i class="fas fa-trophy"></i><span>Results</span></div>
+  <div class="ni" id="n-profile" onclick="nav('profile')"><i class="fas fa-user"></i><span>Profile</span></div>
+</div>
+
+<!-- PAYMENT POPUP -->
+<div class="pov hidden" id="pay-ov">
+  <div class="psheet">
+    <div class="pclose"><button class="pclbtn" onclick="closePay()">✕</button></div>
+    <div id="pay-content"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="mover hidden" id="modal">
+  <div class="mbox">
+    <div class="mico" id="mico">❓</div>
+    <div class="mtit" id="mtit">Confirmation</div>
+    <div class="mtxt" id="mtxt"></div>
+    <div class="mbtns" id="mbtns"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const cfg={apiKey:"AIzaSyAW_Z4N9fQS0g7NPx4NjVpLkaG0boURfUQ",authDomain:"nova-esports-2472d.firebaseapp.com",databaseURL:"https://nova-esports-2472d-default-rtdb.firebaseio.com",projectId:"nova-esports-2472d",storageBucket:"nova-esports-2472d.firebasestorage.app",messagingSenderId:"1061440221438",appId:"1:1061440221438:web:297163b6f7a9674ad8f5af"};
+firebase.initializeApp(cfg);
+const db=firebase.database(), auth=firebase.auth();
+let CU=null,UD=null,allM=[],allR=[],rPage=0,rFil='ALL',wMeth='bKash';
+const RPP=10;
+
+function toast(msg,t=''){const e=document.getElementById('toast');e.textContent=msg;e.className='toast show '+t;setTimeout(()=>e.classList.remove('show'),3000)}
+
+function go(id){
+  const noNav=['pg-login','pg-register','pg-detail','pg-rdtl'];
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  const p=document.getElementById(id);
+  if(p)p.classList.add('on');
+  document.getElementById('bnav').style.display=noNav.includes(id)?'none':'grid';
+  window.scrollTo(0,0);
+}
+
+function nav(tab){
+  if(!CU&&tab!=='home'){go('pg-login');return;}
+  document.querySelectorAll('.ni').forEach(i=>i.classList.remove('on'));
+  document.getElementById('n-'+tab)?.classList.add('on');
+  go('pg-'+tab);
+  if(tab==='mymatches')loadMy();
+  if(tab==='results'){rPage=0;loadR();}
+  if(tab==='profile')loadProf();
+}
+
+function goWallet(){if(!CU){go('pg-login');return;}loadWallet();go('pg-wallet');}
+function scrollToMatches(){window.scrollTo({top:500,behavior:'smooth'});}
+
+auth.onAuthStateChanged(u=>{
+  if(u){CU=u;db.ref('users/'+u.uid).on('value',s=>{UD=s.val()||{};updateBal();updateProfUI();});loadHome();}
+  else{CU=null;UD=null;document.getElementById('hdr-bal').textContent='৳0.00';loadHome();go('pg-home');}
+});
+
+function updateBal(){const b=UD?.wallet||0;document.getElementById('hdr-bal').textContent='৳'+parseFloat(b).toFixed(2);}
+
+function loadHome(){
+  db.ref('announcement').once('value',s=>{
+    const a=s.val();const w=document.getElementById('ann-wrap');
+    if(a&&a.text)w.innerHTML=`<div class="ann"><i class="fas fa-bullhorn"></i><p>${a.text}</p></div>`;
+  });
+  db.ref('matches').once('value',s=>{
+    allM=[];s.forEach(c=>allM.push({id:c.key,...c.val()}));
+    allM.sort((a,b)=>{const o={live:0,upcoming:1,ended:2};return(o[a.status]||1)-(o[b.status]||1);});
+    renderM(allM);
+  });
+}
+
+function renderM(list){
+  const c=document.getElementById('home-matches');
+  if(!list.length){c.innerHTML='<div class="nodata"><i class="fas fa-calendar-times"></i>No matches available</div>';return;}
+  c.innerHTML=list.map(m=>mCard(m)).join('');
+}
+
+function filterCat(t){const f=allM.filter(m=>(m.type||'').toUpperCase()===t.toUpperCase());renderM(f.length?f:allM);window.scrollTo({top:400,behavior:'smooth'});}
+
+function mEmoji(t=''){return{CLASSIC:'🔥','CLASH SQUAD':'⚡','LONE WOLF':'🐺','LOSS TO WIN':'💀','E-SPORT MATCH':'🏆','FREE MATCH':'🎯','ONLY GRENADE':'💣'}[t.toUpperCase()]||'🎮';}
+function mBg(t=''){return{'CLASSIC MATCH':'c1','CLASH SQUAD':'c2','LONE WOLF':'c3','LOSS TO WIN':'c4','E-SPORT MATCH':'c5','FREE MATCH':'c6','ONLY GRENADE':'c7'}[t.toUpperCase()]||'c1';}
+function mBdg(t=''){return{'CLASSIC MATCH':'bc','CLASH SQUAD':'bcs','LONE WOLF':'blw','LOSS TO WIN':'blt','E-SPORT MATCH':'bes','FREE MATCH':'bfr','ONLY GRENADE':'bgr'}[t.toUpperCase()]||'bc';}
+
+function mCard(m){
+  const em=mEmoji(m.type),bg=mBg(m.type),bdg=mBdg(m.type);
+  const st=m.status==='live'?'<span class="bdg blive">🔴 LIVE</span>':m.status==='upcoming'?'<span class="bdg bup">⏰ UPCOMING</span>':'<span class="bdg bend">✓ ENDED</span>';
+  const joined=m.joined||0,slots=m.slots||100;
+  const hasJ=UD&&m.joined_players&&m.joined_players[CU?.uid];
+  const full=joined>=slots;
+  const blbl=hasJ?'Joined ✓':full?'Full':`Join ৳${m.fee||0}`;
+  const dis=(m.status==='ended'||full)&&!hasJ?'disabled':'';
+  return`<div class="mc" onclick="openDtl('${m.id}')">
+    <div class="mc-t">
+      <div class="mc-th ${bg}">${em}</div>
+      <div class="mc-i">
+        <div class="mc-name">${m.title||'Match'}</div>
+        <div class="mc-meta">${m.mode||'Solo'} | ${m.device||'Mobile'} | ${m.map||'Bermuda'}<br>Prize: <span class="ac">৳${m.prize||0}</span> | Entry: ৳${m.fee||0}<br>Time: ${m.date||''} ${m.time||''}</div>
+      </div>
+    </div>
+    <div class="mc-b">${st} <span class="bdg ${bdg}">${m.type||''}</span><button class="jbtn" ${dis} onclick="event.stopPropagation();joinM('${m.id}')">${blbl}</button></div>
+  </div>`;
+}
+
+function openDtl(id){
+  const m=allM.find(x=>x.id===id);if(!m)return;
+  const em=mEmoji(m.type),bg=mBg(m.type);
+  const j=m.joined||0,s=m.slots||100;
+  const pct=Math.min((j/s)*100,100);
+  const hasJ=UD&&m.joined_players&&m.joined_players[CU?.uid];
+  const full=j>=s;
+  const blbl=hasJ?'✓ Already Joined':full?'Match Full':`Join Match — ৳${m.fee||0}`;
+  const dis=(m.status==='ended'||(full&&!hasJ))?'disabled':'';
+  let room='';
+  if(hasJ&&m.roomId)room=`<div class="rbox"><div class="rhd"><i class="fas fa-door-open"></i> Room Details</div><div class="rrow"><span class="rk">Room ID</span><div style="display:flex;gap:8px;align-items:center"><span class="rv">${m.roomId}</span><button class="cpbtn" onclick="cp('${m.roomId}')">Copy</button></div></div><div class="rrow"><span class="rk">Password</span><div style="display:flex;gap:8px;align-items:center"><span class="rv">${m.roomPass||'—'}</span><button class="cpbtn" onclick="cp('${m.roomPass||''}')">Copy</button></div></div></div>`;
+  document.getElementById('detail-c').innerHTML=`
+    <div class="back" onclick="go('pg-home')"><i class="fas fa-arrow-left"></i><span>Match Details</span></div>
+    <div class="dc">
+      <div class="dimg ${bg}">${em}</div>
+      <div class="dbody">
+        <div class="dtitle">${m.title||'Match'}</div>
+        <div class="dgrid">
+          <div class="di"><div class="dl">Type</div><div class="dv">${m.type||'—'}</div></div>
+          <div class="di"><div class="dl">Map</div><div class="dv">${m.map||'Bermuda'}</div></div>
+          <div class="di"><div class="dl">Entry Fee</div><div class="dv ac">৳${m.fee||0}</div></div>
+          <div class="di"><div class="dl">Prize Pool</div><div class="dv g">৳${m.prize||0}</div></div>
+          <div class="di"><div class="dl">Per Kill</div><div class="dv gr">৳${m.perkill||0}</div></div>
+          <div class="di"><div class="dl">Mode</div><div class="dv">${m.mode||'Solo'}</div></div>
+          <div class="di"><div class="dl">Date</div><div class="dv">${m.date||'—'}</div></div>
+          <div class="di"><div class="dl">Time</div><div class="dv">${m.time||'—'}</div></div>
+        </div>
+        <div class="sbar-w"><div class="sbar-t"><span>Slots</span><span>${j}/${s}</span></div><div class="sbar"><div class="sfill" style="width:${pct}%"></div></div></div>
+        <button class="bbtn" ${dis} onclick="joinM('${m.id}')">${blbl}</button>
+        ${room}
+      </div>
+    </div>`;
+  go('pg-detail');
+}
+
+function joinM(id){
+  if(!CU){go('pg-login');return;}
+  const m=allM.find(x=>x.id===id);if(!m)return;
+  if(m.joined_players&&m.joined_players[CU.uid]){toast('Already joined!');return;}
+  const fee=parseFloat(m.fee)||0;
+  const bal=parseFloat(UD?.wallet)||0;
+  if(fee>0&&bal<fee){toast('Insufficient balance! Please deposit.','err');return;}
+  showModal('❓','Confirmation',`Join <strong>${m.title}</strong>?<br>Entry Fee: ৳${fee}`,[{l:'Confirm',c:'mcon',cb:()=>confJoin(id,fee)},{l:'Cancel',c:'mcan',cb:closeM}]);
+}
+
+async function confJoin(id,fee){
+  closeM();
+  try{
+    const uid=CU.uid,up={};
+    if(fee>0){
+      const nb=parseFloat(UD.wallet||0)-fee;
+      if(nb<0){toast('Insufficient balance!','err');return;}
+      up[`users/${uid}/wallet`]=nb;
+      const tr=db.ref(`users/${uid}/transactions`).push();
+      up[`users/${uid}/transactions/${tr.key}`]={type:'debit',amount:fee,desc:`Match Entry: ${id}`,time:Date.now()};
+    }
+    up[`matches/${id}/joined_players/${uid}`]=true;
+    up[`matches/${id}/joined`]=firebase.database.ServerValue.increment(1);
+    up[`users/${uid}/played`]=firebase.database.ServerValue.increment(1);
+    await db.ref().update(up);
+    toast('Joined successfully! ✅','ok');
+    loadHome();
+  }catch(e){toast('Error: '+e.message,'err');}
+}
+
+function loadMy(){
+  if(!CU)return;
+  const c=document.getElementById('my-list');
+  c.innerHTML='<div class="loading"><i class="fas fa-spinner spin"></i> Loading...</div>';
+  db.ref('matches').once('value',s=>{
+    const mm=[];s.forEach(c=>{const m={id:c.key,...c.val()};if(m.joined_players&&m.joined_players[CU.uid])mm.push(m);});
+    if(!mm.length){c.innerHTML='<div class="empty"><i class="fas fa-info-circle"></i><p>No matches found. Join some matches to see them here.</p></div>';return;}
+    c.innerHTML=mm.map(m=>mCard(m)).join('');
+  });
+}
+
+function loadR(){
+  document.getElementById('rlist').innerHTML='<div class="loading"><i class="fas fa-spinner spin"></i></div>';
+  db.ref('matches').once('value',s=>{
+    allR=[];
+    s.forEach(c=>{const m={id:c.key,...c.val()};if(m.status==='ended')allR.push(m);});
+    allR.sort((a,b)=>(b.time||0)-(a.time||0));
+    renderR();
+  });
+}
+
+function renderR(){
+  const q=document.getElementById('rsearch').value.toLowerCase();
+  let f=allR;
+  if(rFil!=='ALL')f=f.filter(m=>(m.type||'').toUpperCase()===rFil);
+  if(q)f=f.filter(m=>(m.title||'').toLowerCase().includes(q));
+  const pg=f.slice(0,(rPage+1)*RPP);
+  const c=document.getElementById('rlist');
+  if(!pg.length){c.innerHTML='<div class="nodata"><i class="fas fa-inbox"></i>No results found.</div>';return;}
+  c.innerHTML=pg.map(m=>{
+    const em=mEmoji(m.type),bg=mBg(m.type),bdg=mBdg(m.type);
+    const rid=m.id?m.id.slice(-6).toUpperCase():'------';
+    return`<div class="rc" onclick="openRdtl('${m.id}')">
+      <div class="rid">${rid}</div>
+      <div class="rtitle">${m.title||'Match'}</div>
+      <div class="rbody">
+        <div class="rmeta">${m.mode||'Solo'} | ${m.device||'Mobile'} | ${m.map||'Bermuda'}<br>Prize: ${m.prize||0} BDT<br>Entry: ${m.fee||0} BDT<br>Time: ${m.date||''} ${m.time||''}</div>
+        <div class="rthumb ${bg}">${em}</div>
+      </div>
+      <div class="rfoot"><span class="bdg ${bdg}">${m.type||''}</span><span class="vr">View Results <i class="fas fa-arrow-right"></i></span></div>
+    </div>`;
+  }).join('');
+  const lb=document.getElementById('rmore');
+  lb.style.display=f.length>(rPage+1)*RPP?'block':'none';
+}
+
+function setFil(t,el){rFil=t;document.querySelectorAll('.ftag').forEach(x=>x.classList.remove('on'));el.classList.add('on');rPage=0;renderR();}
+function doSearch(){rPage=0;renderR();}
+function resetSearch(){rFil='ALL';document.getElementById('rsearch').value='';document.querySelectorAll('.ftag').forEach((x,i)=>{x.classList.toggle('on',i===0)});renderR();}
+function moreResults(){rPage++;renderR();}
+
+function openRdtl(id){
+  const m=allR.find(x=>x.id===id);if(!m)return;
+  const em=mEmoji(m.type),bg=mBg(m.type);
+  let wh='';
+  if(m.winners){const ws=Array.isArray(m.winners)?m.winners:Object.values(m.winners);wh=`<div style="margin-top:14px"><div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;color:var(--ac);margin-bottom:10px">🏆 Winners</div>${ws.map((w,i)=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd)"><span style="color:#fff;font-weight:600">#${i+1} ${w.name||w.uid||'—'}</span><span style="color:var(--gold);font-weight:700">৳${w.prize||0}</span></div>`).join('')}</div>`;}
+  document.getElementById('rdtl-c').innerHTML=`
+    <div class="back" onclick="go('pg-results')"><i class="fas fa-arrow-left"></i><span>Result Details</span></div>
+    <div class="dc">
+      <div class="dimg ${bg}">${em}</div>
+      <div class="dbody">
+        <div class="dtitle">${m.title||'Match'}</div>
+        <div class="dgrid">
+          <div class="di"><div class="dl">Type</div><div class="dv">${m.type||'—'}</div></div>
+          <div class="di"><div class="dl">Map</div><div class="dv">${m.map||'—'}</div></div>
+          <div class="di"><div class="dl">Prize</div><div class="dv g">৳${m.prize||0}</div></div>
+          <div class="di"><div class="dl">Entry</div><div class="dv ac">৳${m.fee||0}</div></div>
+          <div class="di"><div class="dl">Date</div><div class="dv">${m.date||'—'}</div></div>
+          <div class="di"><div class="dl">Time</div><div class="dv">${m.time||'—'}</div></div>
+        </div>${wh}
+      </div>
+    </div>`;
+  go('pg-rdtl');
+}
+
+function loadProf(){
+  if(!CU||!UD)return;
+  document.getElementById('pname').textContent=UD.name||'User';
+  document.getElementById('puname').textContent='@'+(UD.username||CU.email?.split('@')[0]||'user');
+  document.getElementById('ps-m').textContent=UD.played||0;
+  document.getElementById('ps-w').textContent=UD.won||0;
+  document.getElementById('ps-b').textContent=parseFloat(UD.wallet||0).toFixed(2)+' BDT';
+}
+
+function updateProfUI(){
+  if(!UD)return;
+  loadProf();
+  const wb=document.getElementById('wbal');if(wb)wb.textContent=parseFloat(UD.wallet||0).toFixed(2)+' BDT';
+  const wb2=document.getElementById('wbal2');if(wb2)wb2.textContent=parseFloat(UD.wallet||0).toFixed(2)+' BDT';
+}
+
+function loadWallet(){
+  if(!CU)return;
+  const wb=document.getElementById('wbal');if(wb)wb.textContent=parseFloat(UD?.wallet||0).toFixed(2)+' BDT';
+  db.ref('users/'+CU.uid+'/transactions').orderByChild('time').limitToLast(20).once('value',s=>{
+    const txs=[];s.forEach(c=>txs.push({id:c.key,...c.val()}));txs.reverse();
+    const el=document.getElementById('txlist');
+    if(!txs.length){el.innerHTML='<div class="nodata"><i class="fas fa-inbox"></i>No transactions found.</div>';return;}
+    el.innerHTML=txs.map(t=>{const cr=t.type==='credit';return`<div class="txi"><div class="txil"><div class="txic ${cr?'tcr':'tdb'}"><i class="fas fa-arrow-${cr?'down':'up'}"></i></div><div><div class="txlb">${t.desc||'Transaction'}</div><div class="txdt">${new Date(t.time||Date.now()).toLocaleDateString()}</div></div></div><div class="txam ${cr?'acr':'adb'}">${cr?'+':'-'}৳${parseFloat(t.amount||0).toFixed(2)}</div></div>`;}).join('');
+  });
+}
+
+function startDeposit(){
+  const amt=parseFloat(document.getElementById('dep-amt').value);
+  if(!amt||amt<10){toast('Minimum deposit is 10 BDT','err');return;}
+  if(!CU){go('pg-login');return;}
+  showModal('💳','Select Payment Method',`Amount: <strong>৳${amt} BDT</strong><br><br>Choose your payment method:`,
+    [{l:'bKash',c:'mcon',cb:()=>{closeM();showPay('bKash',amt);}},{l:'Nagad',c:'mcan',cb:()=>{closeM();showPay('Nagad',amt);}},{l:'Rocket',c:'mcan',cb:()=>{closeM();showPay('Rocket',amt);}}]
+  );
+}
+
+async function showPay(method,amount){
+  const s=await db.ref('admin_settings/payment_numbers').once('value');
+  const nums=s.val()||{};
+  const num=nums[method.toLowerCase()]||nums[method]||'01XXXXXXXXX';
+  const colors={bKash:'#e91e8c',Nagad:'#f5690c',Rocket:'#8b3dd1'};
+  const col=colors[method]||'#6c3ce1';
+  document.getElementById('pay-content').innerHTML=`
+    <div style="text-align:center;margin-bottom:12px">
+      <div style="font-size:28px;font-weight:900;color:${col};letter-spacing:1px">${method}</div>
+    </div>
+    <div style="text-align:center;background:rgba(255,255,255,.1);border-radius:10px;padding:12px;margin-bottom:16px;border:1px solid rgba(255,255,255,.2)">
+      <div style="font-size:13px;color:#555;margin-bottom:4px">NOVA ESPORTS</div>
+      <div style="font-size:28px;font-weight:700;color:#333">${amount} BDT</div>
+    </div>
+    <div class="pstep"><div class="pdot" style="background:${col}"></div><div class="pstxt">Go to your <strong>${method}</strong> Mobile App.</div></div>
+    <div class="pstep"><div class="pdot" style="background:${col}"></div><div class="pstxt">Choose: <strong>Send Money</strong></div></div>
+    <div class="pstep"><div class="pdot" style="background:${col}"></div><div class="pstxt">Enter the Number:<div class="pcrow"><span class="pcval">${num}</span><button class="pcbtn" style="background:${col}" onclick="cp('${num}')">Copy</button></div></div></div>
+    <div class="pstep"><div class="pdot" style="background:${col}"></div><div class="pstxt">Enter the Amount:<div class="pcrow"><span class="pcval">${amount} BDT</span><button class="pcbtn" style="background:${col}" onclick="cp('${amount}')">Copy</button></div></div></div>
+    <div class="pstep"><div class="pdot" style="background:${col}"></div><div class="pstxt">Now enter your <strong>${method} PIN</strong> to confirm.</div></div>
+    <div class="pstep"><div class="pdot" style="background:${col}"></div><div class="pstxt">Put the <strong>Transaction ID</strong> in the box below and press <strong>Verify</strong></div></div>
+    <div class="txlbl2">Transaction ID</div>
+    <input class="txinp" id="tx-inp" placeholder="Enter Transaction ID">
+    <button class="vbtn" style="background:${col}" onclick="verDep('${method}',${amount})">VERIFY</button>
+  `;
+  document.getElementById('pay-ov').classList.remove('hidden');
+}
+
+function closePay(){document.getElementById('pay-ov').classList.add('hidden');}
+
+async function verDep(method,amount){
+  const txId=document.getElementById('tx-inp')?.value?.trim();
+  if(!txId){toast('Enter Transaction ID','err');return;}
+  try{
+    await db.ref('deposit_requests').push({uid:CU.uid,name:UD?.name||'',method,amount,txId,status:'pending',time:Date.now()});
+    closePay();toast('Request submitted! Admin will verify soon.','ok');
+    document.getElementById('dep-amt').value='';
+  }catch(e){toast('Error: '+e.message,'err');}
+}
+
+function selWith(m,el){wMeth=m;document.querySelectorAll('#wmethod .pmopt').forEach(o=>o.classList.remove('on'));el.classList.add('on');}
+
+async function doWithdraw(){
+  if(!CU){go('pg-login');return;}
+  const amt=parseFloat(document.getElementById('with-amt').value);
+  const num=document.getElementById('with-num').value.trim();
+  if(!amt||amt<100){toast('Minimum withdrawal is 100 BDT','err');return;}
+  if(!num){toast('Enter account number','err');return;}
+  const bal=parseFloat(UD?.wallet||0);
+  if(amt>bal){toast('Insufficient balance','err');return;}
+  showModal('❓','Confirmation',`Withdraw <strong>৳${amt} BDT</strong> to ${wMeth} number <strong>${num}</strong>?`,[{l:'Confirm',c:'mcon',cb:confWith},{l:'Cancel',c:'mcan',cb:closeM}]);
+}
+
+async function confWith(){
+  closeM();
+  const amt=parseFloat(document.getElementById('with-amt').value);
+  const num=document.getElementById('with-num').value.trim();
+  try{
+    await db.ref('withdraw_requests').push({uid:CU.uid,name:UD?.name||'',method:wMeth,amount:amt,number:num,status:'pending',time:Date.now()});
+    toast('Withdraw request submitted! Processed within 24 hours.','ok');
+    document.getElementById('with-amt').value='';document.getElementById('with-num').value='';
+  }catch(e){toast('Error: '+e.message,'err');}
+}
+
+function loadTop(){
+  const now=new Date();
+  document.getElementById('chsub').textContent=now.toLocaleString('en',{month:'long'})+' '+now.getFullYear()+' Top 3';
+  db.ref('users').orderByChild('won').limitToLast(100).once('value',s=>{
+    const pl=[];s.forEach(c=>pl.push({uid:c.key,...c.val()}));
+    pl.sort((a,b)=>(b.won||0)-(a.won||0));
+    const t3=pl.slice(0,3);
+    const ord=[t3[1],t3[0],t3[2]];
+    const cls=['p2','p1','p3'],bc=['pb2','pb1','pb3'],ns=['2','1','3'];
+    document.getElementById('pod-wrap').innerHTML=ord.map((p,i)=>{
+      if(!p)return'';
+      const cr=cls[i]==='p1'?'<div class="podcr">👑</div>':'';
+      return`<div class="pod ${cls[i]}">${cr}<div class="podav">👤</div><div class="podnm">@${p.username||p.name||'Player'}</div><div class="podwn">${p.won||0} wins</div><div class="poden">${parseFloat(p.earned||0).toFixed(0)} BDT</div><div class="podbox ${bc[i]}"><span class="podnum">${ns[i]}</span></div></div>`;
+    }).join('');
+    document.getElementById('lb-list').innerHTML=pl.slice(0,100).map((p,i)=>{
+      const r=i+1,rb=r===1?'r1':r===2?'r2':r===3?'r3':'ro';
+      return`<div class="lbrow"><div><div class="rb ${rb}">${r}</div></div><div class="lbpl"><div class="lbav">👤</div><div><div class="lbnm">@${p.username||p.name||'Player'}</div><div class="lbsub">${p.won||0} wins</div></div></div><div class="lbw">${p.won||0}</div><div class="lbe">${parseFloat(p.earned||0).toFixed(0)} BDT</div></div>`;
+    }).join('');
+  });
+}
+
+function loadRules(){
+  const rules=[{t:'CLASSIC MATCH',e:'🔥',b:'c1'},{t:'CLASH SQUAD',e:'⚡',b:'c2'},{t:'LONE WOLF',e:'🐺',b:'c3'},{t:'LOSS TO WIN',e:'💀',b:'c4'},{t:'E-SPORT MATCH',e:'🏆',b:'c5'},{t:'FREE MATCH',e:'🎯',b:'c6'},{t:'ONLY GRENADE CUSTOM',e:'💣',b:'c7'}];
+  document.getElementById('rules-c').innerHTML=rules.map(r=>`<div class="ritem"><div class="rhdr"><div class="rth ${r.b}">${r.e}</div><div class="rnm">${r.t}</div><button class="vbtnr" onclick="viewRule('${r.t}')">View Rules</button></div></div>`).join('');
+}
+
+function viewRule(t){
+  const rmap={'CLASSIC MATCH':'1. Solo/Duo/Squad modes available.\n2. Standard BR rules apply.\n3. Prize distributed based on placement.\n4. Per kill bonus available.\n5. Room ID shared 15 mins before match.','CLASH SQUAD':'1. Squad vs Squad format.\n2. Best of 3 rounds.\n3. Prize to winning team.\n4. Fair play required.\n5. No hacking/cheating.','LONE WOLF':'1. Solo 1v1 format.\n2. Winner takes all.\n3. Must complete the match.\n4. Per kill bonus.\n5. Report cheaters.','LOSS TO WIN':'1. Last team standing wins.\n2. Unique scoring system.\n3. Read description carefully.\n4. All results are final.','E-SPORT MATCH':'1. Professional level play.\n2. Full squad required.\n3. High prize pool.\n4. Strict rules apply.','FREE MATCH':'1. No entry fee.\n2. Practice format.\n3. Open to all.\n4. Good for beginners!','ONLY GRENADE CUSTOM':'1. Only grenades allowed.\n2. No firearms.\n3. Last one standing wins.\n4. No exceptions on weapon rules.'};
+  const txt=rmap[t]||'Rules coming soon.';
+  showModal('📋',t+' Rules',txt.replace(/\n/g,'<br>'),[{l:'Close',c:'mcon msingle',cb:closeM}]);
+}
+
+async function doLogin(){
+  const em=document.getElementById('lem').value.trim(),pw=document.getElementById('lpw').value;
+  if(!em||!pw){toast('Fill all fields','err');return;}
+  try{await auth.signInWithEmailAndPassword(em,pw);toast('Welcome back! ✅','ok');go('pg-home');nav('home');}
+  catch(e){toast(e.message,'err');}
+}
+
+async function doReg(){
+  const fn=document.getElementById('rfn').value.trim(),ln=document.getElementById('rln').value.trim();
+  const un=document.getElementById('run').value.trim(),uid=document.getElementById('ruid').value.trim();
+  const em=document.getElementById('rem').value.trim(),pw=document.getElementById('rpw').value,cpw=document.getElementById('rcpw').value;
+  if(!fn||!ln||!un||!em||!pw){toast('Fill all fields','err');return;}
+  if(pw!==cpw){toast('Passwords do not match','err');return;}
+  if(pw.length<6){toast('Password min 6 characters','err');return;}
+  try{
+    const cr=await auth.createUserWithEmailAndPassword(em,pw);
+    await db.ref('users/'+cr.user.uid).set({name:fn+' '+ln,username:un,gameUid:uid,email:em,wallet:0,won:0,played:0,kills:0,earned:0,joinedAt:Date.now()});
+    toast('Account created! Welcome! 🎉','ok');go('pg-home');
+  }catch(e){toast(e.message,'err');}
+}
+
+function doLogout(){showModal('🚪','Logout','Are you sure you want to logout?',[{l:'Logout',c:'mcon',cb:async()=>{closeM();await auth.signOut();go('pg-home');toast('Logged out');}},{l:'Cancel',c:'mcan',cb:closeM}]);}
+
+async function chgPw(){
+  const op=document.getElementById('opw').value,np=document.getElementById('npw').value,cp=document.getElementById('cpw').value;
+  if(!op||!np||!cp){toast('Fill all fields','err');return;}
+  if(np!==cp){toast('Passwords do not match','err');return;}
+  if(np.length<6){toast('Min 6 characters','err');return;}
+  try{
+    const cred=firebase.auth.EmailAuthProvider.credential(CU.email,op);
+    await CU.reauthenticateWithCredential(cred);
+    await CU.updatePassword(np);
+    toast('Password updated! ✅','ok');
+    ['opw','npw','cpw'].forEach(id=>document.getElementById(id).value='');
+  }catch(e){toast(e.message,'err');}
+}
+
+function tpw(id,btn){const i=document.getElementById(id),ic=btn.querySelector('i');i.type=i.type==='password'?'text':'password';ic.className=i.type==='text'?'fas fa-eye':'fas fa-eye-slash';}
+function cp(t){navigator.clipboard.writeText(t).then(()=>toast('Copied! ✅','ok')).catch(()=>toast('Copy failed'));}
+function showTut(){showModal('❓','How to Deposit & Withdraw','<strong>Deposit:</strong><br>Wallet → Deposit → Enter amount → Deposit Now → Select method → Send money → Enter TxID → VERIFY<br><br><strong>Withdraw:</strong><br>Wallet → Withdraw → Enter amount → Account number → Submit',[{l:'Got it!',c:'mcon msingle',cb:closeM}]);}
+
+function showModal(ico,tit,txt,btns){
+  document.getElementById('mico').textContent=ico;document.getElementById('mtit').textContent=tit;document.getElementById('mtxt').innerHTML=txt;
+  const bw=document.getElementById('mbtns');bw.innerHTML='';
+  btns.forEach(b=>{const btn=document.createElement('button');btn.className='mbtn '+b.c;btn.innerHTML=b.l;btn.onclick=b.cb;bw.appendChild(btn);});
+  document.getElementById('modal').classList.remove('hidden');
+}
+function closeM(){document.getElementById('modal').classList.add('hidden');}
+
+document.addEventListener('DOMContentLoaded',()=>{loadRules();});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
